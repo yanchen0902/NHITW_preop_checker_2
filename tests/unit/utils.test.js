@@ -67,4 +67,56 @@ describe('matchAlert', () => {
     expect(alert.category).toBe('Metformin');
     expect(alert.days).toBe('1 天');
   });
+
+  it('should match Clopidogrel by ingredient name (Pidogrel case)', () => {
+    const alert = matchAlert('PIDOGREL', '', 'Clopidogrel');
+    expect(alert).not.toBeNull();
+    expect(alert.category).toBe('P2Y12');
+    expect(alert.days).toBe('5 天');
+  });
+
+  it('should match Metformin with HCl suffix in ingredient (Loditon case)', () => {
+    const alert = matchAlert('LODITON', '', 'Metformin HCl');
+    expect(alert).not.toBeNull();
+    expect(alert.category).toBe('Metformin');
+    expect(alert.days).toBe('1 天');
+  });
+
+  it('should match NOAC by ingredient (generic Apixaban)', () => {
+    const alert = matchAlert('GENERIC_APIXABAN', '', 'Apixaban');
+    expect(alert).not.toBeNull();
+    expect(alert.category).toBe('NOAC');
+    expect(alert.days).toBe('2 天');
+  });
+
+  it('should match Warfarin by ingredient (generic brand)', () => {
+    const alert = matchAlert('COUMADIN', '', 'Warfarin Sodium');
+    expect(alert).not.toBeNull();
+    expect(alert.category).toBe('VKA');
+  });
+
+  it('should match GLP-1 by ingredient (Semaglutide)', () => {
+    const alert = matchAlert('WEGOVY', '', 'Semaglutide');
+    expect(alert).not.toBeNull();
+    expect(alert.category).toBe('GLP-1 RA');
+    expect(alert.days).toBe('7 天');
+  });
+
+  it('should match Aspirin by alternative ingredient name', () => {
+    const alert = matchAlert('SOME_ASPIRIN', '', 'Acetylsalicylic Acid');
+    expect(alert).not.toBeNull();
+    expect(alert.category).toBe('Antiplatelet');
+  });
+
+  it('should match ACEI by ingredient suffix -pril', () => {
+    const alert = matchAlert('RENITEC', '', 'Enalapril');
+    expect(alert).not.toBeNull();
+    expect(alert.category).toBe('ACEI/ARB');
+  });
+
+  it('should match ARB by ingredient suffix -sartan', () => {
+    const alert = matchAlert('DIOVAN', '', 'Valsartan');
+    expect(alert).not.toBeNull();
+    expect(alert.category).toBe('ACEI/ARB');
+  });
 });

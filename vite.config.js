@@ -2,9 +2,10 @@ import { defineConfig } from 'vite';
 import { crx } from '@crxjs/vite-plugin';
 import manifest from './manifest.json' with { type: 'json' };
 
-export default defineConfig({
-  plugins: [crx({ manifest })],
+export default defineConfig(({ mode }) => ({
+  plugins: mode === 'test' ? [] : [crx({ manifest })],
   test: {
+    globals: true,
     environment: 'jsdom',
     include: ['tests/unit/**/*.test.js'],
     coverage: {
@@ -18,4 +19,4 @@ export default defineConfig({
       }
     }
   }
-});
+}));

@@ -23,27 +23,29 @@ export function matchAlert(medicineName, atcCode, ingredient) {
   const normIng = ingredient ? ingredient.toUpperCase() : '';
 
   for (let alert of PRE_OP_ALERTS) {
-    if (alert.name === 'ACEI/ARB') {
-      if (normAtc.startsWith('C09') || normIng.match(/SARTAN|PRIL\b/)) {
-        return alert;
-      }
-      continue;
-    }
-
+    // Match by brand name
     if (normName.includes(alert.name)) {
       return alert;
     }
+
+    // Match by ATC code prefix
     if (alert.atc && normAtc.startsWith(alert.atc)) {
       return alert;
     }
+
+    // Match by ingredients array (check if any rule ingredient appears in the medication's ingredient field)
+    if (alert.ingredients && normIng) {
+      for (let ing of alert.ingredients) {
+        if (normIng.includes(ing)) {
+          return alert;
+        }
+      }
+    }
   }
 
+  // Fallback: catch-all for SGLT2 not in the list (e.g., new generic brands)
   if (normAtc.startsWith('A10BK') || normIng.includes('GLIFLOZIN')) {
-    return { name: medicineName, atc: atcCode || 'A10BK', days: '3 天', category: 'SGLT2i', note: '單方/含 SGLT2 抑制劑' };
-  }
-
-  if (normAtc.startsWith('A10BA02') || normIng.includes('METFORMIN') || normName.includes('METFORMIN')) {
-    return { name: medicineName, atc: atcCode || 'Metformin', days: '1 天', category: 'Metformin', note: '含 Metformin 成分口服降血糖藥，建議術前一天停藥' };
+    return { name: medicineName, atc: atcCode || 'A10BK', days: '3 天', category: 'SGLT2i', ingredients: [], note: '單方/含 SGLT2 抑制劑' };
   }
 
   return null;
