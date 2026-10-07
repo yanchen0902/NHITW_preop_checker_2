@@ -50,6 +50,12 @@
 | **Herbal** | Ginkgo Biloba | Gincare (循利寧) | N06DX02 | 36 小時 | 銀杏 |
 | **ACEI/ARB** | ACEI / ARB 類 | *(多廠牌血壓藥)* | C09 | 手術當天早上暫停 | 降血壓用藥 |
 
+## 📦 Release 版本
+
+| 版本 | 日期 | 說明 |
+| :--- | :--- | :--- |
+| [v2.0.1](releases/NHITW_preop_checker_v2.0.1.zip) | 2024-09-15 | 修正 SGLT2i 複方藥匹配邏輯，避免 DPP-4 抑制劑 (如 Trajenta) 被誤判為 SGLT2i |
+
 ## 🚀 安裝方式
 
 目前您可以透過兩種方式安裝此擴充功能：

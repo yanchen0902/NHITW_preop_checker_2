@@ -33,11 +33,23 @@ export function matchAlert(medicineName, atcCode, ingredient) {
       return alert;
     }
 
-    // Match by ingredients array (check if any rule ingredient appears in the medication's ingredient field)
-    if (alert.ingredients && normIng) {
-      for (let ing of alert.ingredients) {
-        if (normIng.includes(ing)) {
-          return alert;
+    // Match by ingredients array
+    // For SGLT2i category: only match if the medication contains a gliflozin ingredient
+    // For other categories: match if any ingredient appears in the medication's ingredient field
+    if (alert.ingredients && alert.ingredients.length > 0 && normIng) {
+      if (alert.category === 'SGLT2i') {
+        // SGLT2i: only match if ingredient contains GLIFLOZIN
+        for (let ing of alert.ingredients) {
+          if (ing.includes('GLIFLOZIN') && normIng.includes(ing)) {
+            return alert;
+          }
+        }
+      } else {
+        // Other categories: match any ingredient
+        for (let ing of alert.ingredients) {
+          if (normIng.includes(ing)) {
+            return alert;
+          }
         }
       }
     }

@@ -1,12 +1,12 @@
 export const PRE_OP_ALERTS = [
   // --- SGLT2 抑制劑 (依台大規範) ---
-  { name: 'STEGLUJAN', atc: 'A10BD23', days: '4 天', category: 'SGLT2i', ingredients: ['ERTUGLIFLOZIN', 'SITAGLIPTIN'], note: '含 Ertugliflozin 需停 4 天', cht: '釋糖健' },
+  { name: 'STEGLUJAN', atc: 'A10BD23', days: '4 天', category: 'SGLT2i', ingredients: ['ERTUGLIFLOZIN'], note: '含 Ertugliflozin 需停 4 天', cht: '釋糖健' },
   { name: 'FORXIGA', atc: 'A10BK01', days: '3 天', category: 'SGLT2i', ingredients: ['DAPAGLIFLOZIN'], note: 'Dapagliflozin', cht: '福適佳' },
   { name: 'JARDIANCE', atc: 'A10BK03', days: '3 天', category: 'SGLT2i', ingredients: ['EMPAGLIFLOZIN'], note: 'Empagliflozin', cht: '恩排糖' },
   { name: 'CANAGLU', atc: 'A10BK02', days: '3 天', category: 'SGLT2i', ingredients: ['CANAGLIFLOZIN'], note: 'Canagliflozin', cht: '可拿糖' },
   { name: 'INVOKANA', atc: 'A10BK02', days: '3 天', category: 'SGLT2i', ingredients: ['CANAGLIFLOZIN'], note: 'Canagliflozin', cht: '穩可糖' },
-  { name: 'GLYXAMBI', atc: 'A10BD19', days: '3 天', category: 'SGLT2i', ingredients: ['EMPAGLIFLOZIN', 'LINAGLIPTIN'], note: 'Empagliflozin/Linagliptin', cht: '糖順平' },
-  { name: 'QTERN', atc: 'A10BD21', days: '3 天', category: 'SGLT2i', ingredients: ['DAPAGLIFLOZIN', 'SAXAGLIPTIN'], note: 'Dapagliflozin/Saxagliptin', cht: '控糖穩' },
+  { name: 'GLYXAMBI', atc: 'A10BD19', days: '3 天', category: 'SGLT2i', ingredients: ['EMPAGLIFLOZIN'], note: 'Empagliflozin/Linagliptin', cht: '糖順平' },
+  { name: 'QTERN', atc: 'A10BD21', days: '3 天', category: 'SGLT2i', ingredients: ['DAPAGLIFLOZIN'], note: 'Dapagliflozin/Saxagliptin', cht: '控糖穩' },
   { name: 'XIGDUO', atc: 'A10BD15', days: '3 天', category: 'SGLT2i', ingredients: ['DAPAGLIFLOZIN'], note: 'Dapagliflozin/Metformin', cht: '釋多糖' },
   { name: 'SYNJARDY', atc: 'A10BD20', days: '3 天', category: 'SGLT2i', ingredients: ['EMPAGLIFLOZIN'], note: 'Empagliflozin/Metformin', cht: '恩美糖' },
 
