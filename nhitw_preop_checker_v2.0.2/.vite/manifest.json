@@ -1,0 +1,17 @@
+{
+  "../../../../../@crx/manifest": {
+    "file": "assets/crx-manifest.js-BlNW5DKp.js",
+    "name": "crx-manifest.js",
+    "src": "../../../../../@crx/manifest",
+    "isEntry": true
+  },
+  "src/content/index.js": {
+    "file": "assets/index.js-BQ6loF7u.js",
+    "name": "index.js",
+    "src": "src/content/index.js",
+    "isEntry": true,
+    "css": [
+      "assets/index-CI8PXVbR.css"
+    ]
+  }
+}

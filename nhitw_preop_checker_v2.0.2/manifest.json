@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "術前高風險藥物警示與列印",
+  "version": "2.0.2",
+  "description": "於健保雲端西藥頁面中，自動掃描並過濾近三個月的 SGLT2、抗凝血劑等術前高風險藥物，並提供去識別化列印功能。",
+  "action": {
+    "default_icon": "icon128.png"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "assets/index.js-BQ6loF7u.js"
+      ],
+      "matches": [
+        "https://*.nhi.gov.tw/*",
+        "http://*.nhi.gov.tw/*"
+      ],
+      "css": [
+        "assets/index-CI8PXVbR.css"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "http://*.nhi.gov.tw/*",
+        "https://*.nhi.gov.tw/*"
+      ],
+      "resources": [
+        "assets/index.js-BQ6loF7u.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}
