@@ -119,4 +119,16 @@ describe('matchAlert', () => {
     expect(alert).not.toBeNull();
     expect(alert.category).toBe('ACEI/ARB');
   });
+
+  it('should NOT match Heparinoid as Heparin (topical cream exclusion)', () => {
+    // Heparinoid (e.g., Hirudoid) is a topical cream, not injectable Heparin
+    const alert = matchAlert('HIRUDOID', '', 'Heparinoid');
+    expect(alert).toBeNull();
+  });
+
+  it('should still match injectable Heparin correctly', () => {
+    const alert = matchAlert('HEPARIN SODIUM', 'B01AB01', 'Heparin');
+    expect(alert).not.toBeNull();
+    expect(alert.category).toBe('Heparin');
+  });
 });

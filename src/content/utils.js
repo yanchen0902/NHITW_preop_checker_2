@@ -48,6 +48,10 @@ export function matchAlert(medicineName, atcCode, ingredient) {
         // Other categories: match any ingredient
         for (let ing of alert.ingredients) {
           if (normIng.includes(ing)) {
+            // Exclude HEPARINOID from matching HEPARIN (topical cream, not injectable)
+            if (ing === 'HEPARIN' && normIng.includes('HEPARINOID')) {
+              continue;
+            }
             return alert;
           }
         }
