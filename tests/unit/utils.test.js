@@ -131,4 +131,47 @@ describe('matchAlert', () => {
     expect(alert).not.toBeNull();
     expect(alert.category).toBe('Heparin');
   });
+
+  // === SGLT2i 複方藥精確匹配測試 ===
+  it('should match GLYXAMBI with correct Chinese name (糖順平) by ATC code', () => {
+    const alert = matchAlert('GLYXAMBI', 'A10BD19', 'EMPAGLIFLOZIN/LINAGLIPTIN');
+    expect(alert).not.toBeNull();
+    expect(alert.cht).toBe('糖順平');
+    expect(alert.name).toBe('GLYXAMBI');
+  });
+
+  it('should match SYNJARDY with correct Chinese name (恩美糖) by ATC code', () => {
+    const alert = matchAlert('SYNJARDY', 'A10BD20', 'EMPAGLIFLOZIN/METFORMIN');
+    expect(alert).not.toBeNull();
+    expect(alert.cht).toBe('恩美糖');
+    expect(alert.name).toBe('SYNJARDY');
+  });
+
+  it('should match JARDIANCE with correct Chinese name (恩排糖) by ATC code', () => {
+    const alert = matchAlert('JARDIANCE', 'A10BK03', 'EMPAGLIFLOZIN');
+    expect(alert).not.toBeNull();
+    expect(alert.cht).toBe('恩排糖');
+    expect(alert.name).toBe('JARDIANCE');
+  });
+
+  it('should match QTERN with correct Chinese name (控糖穩) by ATC code', () => {
+    const alert = matchAlert('QTERN', 'A10BD21', 'DAPAGLIFLOZIN/SAXAGLIPTIN');
+    expect(alert).not.toBeNull();
+    expect(alert.cht).toBe('控糖穩');
+    expect(alert.name).toBe('QTERN');
+  });
+
+  it('should match XIGDUO with correct Chinese name (釋多糖) by ATC code', () => {
+    const alert = matchAlert('XIGDUO', 'A10BD15', 'DAPAGLIFLOZIN/METFORMIN');
+    expect(alert).not.toBeNull();
+    expect(alert.cht).toBe('釋多糖');
+    expect(alert.name).toBe('XIGDUO');
+  });
+
+  it('should match FORXIGA with correct Chinese name (福適佳) by ATC code', () => {
+    const alert = matchAlert('FORXIGA', 'A10BK01', 'DAPAGLIFLOZIN');
+    expect(alert).not.toBeNull();
+    expect(alert.cht).toBe('福適佳');
+    expect(alert.name).toBe('FORXIGA');
+  });
 });

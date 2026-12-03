@@ -22,20 +22,31 @@ export function matchAlert(medicineName, atcCode, ingredient) {
   const normAtc = atcCode ? atcCode.toUpperCase() : '';
   const normIng = ingredient ? ingredient.toUpperCase() : '';
 
+  // === 第一輪：精確匹配（品牌名稱 + ATC 代碼） ===
+  // 優先使用精確匹配，確保複方藥能正確對應中文名
   for (let alert of PRE_OP_ALERTS) {
     // Match by brand name
-    if (normName.includes(alert.name)) {
+    if (alert.name && normName.includes(alert.name)) {
       return alert;
     }
 
-    // Match by ATC code prefix
-    if (alert.atc && normAtc.startsWith(alert.atc)) {
+    // Match by exact ATC code (for combo drugs with unique ATC codes)
+    if (alert.atc && normAtc === alert.atc) {
       return alert;
     }
+  }
 
-    // Match by ingredients array
-    // For SGLT2i category: only match if the medication contains a gliflozin ingredient
-    // For other categories: match if any ingredient appears in the medication's ingredient field
+  // === 第二輪：ATC 代碼前綴匹配 ===
+  // 用於 ACEI/ARB 等使用前綴匹配的類別（如 C09）
+  for (let alert of PRE_OP_ALERTS) {
+    if (alert.atc && alert.atc.length < 7 && normAtc.startsWith(alert.atc)) {
+      return alert;
+    }
+  }
+
+  // === 第三輪：成分匹配（作為 fallback） ===
+  // 只有在品牌名和 ATC 都無法匹配時才使用
+  for (let alert of PRE_OP_ALERTS) {
     if (alert.ingredients && alert.ingredients.length > 0 && normIng) {
       if (alert.category === 'SGLT2i') {
         // SGLT2i: only match if ingredient contains GLIFLOZIN

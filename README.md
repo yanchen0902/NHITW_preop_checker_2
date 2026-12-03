@@ -54,6 +54,7 @@
 
 | 版本 | 日期 | 說明 |
 | :--- | :--- | :--- |
+| [v2.0.3](releases/NHITW_preop_checker_v2.0.3.zip) | 2026-12-03 | 修正 SGLT2i 複方藥中文名匹配邏輯，確保 Glyxambi/Synjardy/Qtern/Xigduo 等複方藥正確顯示對應中文名 |
 | [v2.0.2](releases/NHITW_preop_checker_v2.0.2.zip) | 2026-12-03 | 排除 Heparinoid (外用藥膏如 Hirudoid) 被誤判為 Heparin；新增 Exenatide (Byetta/Bydureon) 至 GLP-1 RA 規則 |
 | [v2.0.1](releases/NHITW_preop_checker_v2.0.1.zip) | 2024-09-15 | 修正 SGLT2i 複方藥匹配邏輯，避免 DPP-4 抑制劑 (如 Trajenta) 被誤判為 SGLT2i |
 
